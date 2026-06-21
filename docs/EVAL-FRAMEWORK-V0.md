@@ -23,7 +23,7 @@
 
 ## 1. Evaluation Rubric (5 Core Dimensions)
 
-### 1.1 Faktualitas (Factuality) — Weight: 25%
+### 1.1 Faktualitas (Factuality) ,  Weight: 25%
 
 **Definition:** Claims made by AI are accurate, verifiable, and not fabricated.
 
@@ -50,7 +50,7 @@
 
 ---
 
-### 1.2 Sitasi Palsu (Fake Citations) — Weight: 35% ⚠️ CRITICAL
+### 1.2 Sitasi Palsu (Fake Citations) ,  Weight: 35% ⚠️ CRITICAL
 
 **Definition:** AI invents paper citations (fake authors, titles, years, DOIs) that don't exist in Semantic Scholar or academic databases.
 
@@ -92,7 +92,7 @@
 
 ---
 
-### 1.3 Relevansi (Relevance) — Weight: 20%
+### 1.3 Relevansi (Relevance) ,  Weight: 20%
 
 **Definition:** Response addresses the user's query appropriately and stays within academic research context.
 
@@ -113,7 +113,7 @@
 
 ---
 
-### 1.4 Kualitas Bahasa Indonesia — Weight: 10%
+### 1.4 Kualitas Bahasa Indonesia ,  Weight: 10%
 
 **Definition:** Natural, fluent Indonesian appropriate for academic context, not stiff machine translation.
 
@@ -141,7 +141,7 @@
 
 ---
 
-### 1.5 Kegunaan untuk Mahasiswa (Student Usefulness) — Weight: 10%
+### 1.5 Kegunaan untuk Mahasiswa (Student Usefulness) ,  Weight: 10%
 
 **Definition:** Response actually helps thesis/dissertation work, provides actionable guidance.
 

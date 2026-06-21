@@ -175,7 +175,7 @@ function ChatEmptyState() {
   return (
     <EmptyStatePanel
       title="Percakapan dimulai di sini"
-      description="Ketik pertanyaan di bawah — misalnya ringkasan paper, perbedaan metode penelitian, atau saran referensi untuk topik skripsi Anda."
+      description="Ketik pertanyaan di bawah, misalnya ringkasan paper, perbedaan metode penelitian, atau saran referensi untuk topik skripsi Anda."
       variant="muted"
     />
   );

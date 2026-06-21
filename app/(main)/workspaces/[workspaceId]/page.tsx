@@ -82,7 +82,7 @@ function ConversationCard({
               : "border border-dashed border-gray-300 bg-gray-50 text-gray-400"
           }`}
         >
-          {lastMessage ? (isFromUser ? "U" : "AI") : "—"}
+          {lastMessage ? (isFromUser ? "U" : "AI") : "·"}
         </div>
 
         <div className="min-w-0 flex-1">
@@ -136,7 +136,7 @@ function ConversationCard({
           ) : (
             <p className="mt-2.5 inline-flex items-center gap-2 rounded-lg border border-amber-200/80 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-800">
               <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-amber-400" />
-              Menunggu pesan pertama — klik untuk mulai mengetik
+              Menunggu pesan pertama. Klik untuk mulai mengetik
             </p>
           )}
         </div>
@@ -186,7 +186,7 @@ async function ConversationsContent({ workspaceId }: { workspaceId: string }) {
             <p className="mt-1 text-sm text-gray-500">
               {isEmpty
                 ? "Thread untuk bertanya dan menyimpan riwayat diskusi riset"
-                : `${conversations.length} thread — klik kartu untuk membuka`}
+                : `${conversations.length} thread. Klik kartu untuk membuka`}
             </p>
           </div>
           {!isEmpty && (

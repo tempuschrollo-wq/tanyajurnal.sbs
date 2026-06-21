@@ -15,7 +15,7 @@ import { relations } from "drizzle-orm";
 import type { AdapterAccount } from "next-auth/adapters";
 
 /**
- * TanyaJurnal — Database Schema (V0)
+ * TanyaJurnal ,  Database Schema (V0)
  * Sumber kebenaran: docs/ERD.md (Revisi 1.1)
  *
  * Prinsip:
@@ -44,7 +44,7 @@ export const messageRoleEnum = pgEnum("message_role", ["user", "assistant"]);
 // =====================================================================
 
 /**
- * User — akun pengguna.
+ * User ,  akun pengguna.
  * Terintegrasi dengan Auth.js via DrizzleAdapter (accounts, sessions, verification_tokens).
  */
 export const users = pgTable("users", {
@@ -65,7 +65,7 @@ export const users = pgTable("users", {
 });
 
 /**
- * Auth.js — OAuth account linkage (Google, dll).
+ * Auth.js ,  OAuth account linkage (Google, dll).
  * Diperlukan oleh DrizzleAdapter; jangan di-query langsung dari app logic.
  */
 export const accounts = pgTable(
@@ -95,7 +95,7 @@ export const accounts = pgTable(
 );
 
 /**
- * Auth.js — database session store.
+ * Auth.js ,  database session store.
  * Cookie browser berisi sessionToken opak yang menunjuk ke baris ini.
  */
 export const sessions = pgTable(
@@ -113,7 +113,7 @@ export const sessions = pgTable(
 );
 
 /**
- * Auth.js — token verifikasi email (opsional di V0 karena pakai Google OAuth).
+ * Auth.js ,  token verifikasi email (opsional di V0 karena pakai Google OAuth).
  */
 export const verificationTokens = pgTable(
   "verification_tokens",
@@ -130,7 +130,7 @@ export const verificationTokens = pgTable(
 );
 
 /**
- * Workspace — ROOT object. Dimiliki oleh satu User.
+ * Workspace ,  ROOT object. Dimiliki oleh satu User.
  * `archived` dipakai untuk soft-archive (bukan hapus permanen).
  */
 export const workspaces = pgTable(
@@ -155,7 +155,7 @@ export const workspaces = pgTable(
 );
 
 /**
- * Conversation — thread percakapan di dalam sebuah Workspace.
+ * Conversation ,  thread percakapan di dalam sebuah Workspace.
  */
 export const conversations = pgTable(
   "conversations",
@@ -179,7 +179,7 @@ export const conversations = pgTable(
 );
 
 /**
- * Message — satu pesan dalam Conversation.
+ * Message ,  satu pesan dalam Conversation.
  * Bersifat immutable di V0 → hanya punya createdAt (tanpa updatedAt).
  */
 export const messages = pgTable(
@@ -201,7 +201,7 @@ export const messages = pgTable(
 );
 
 /**
- * Search — riwayat query pencarian paper.
+ * Search ,  riwayat query pencarian paper.
  * Terikat ke Workspace (wajib). `conversationId` NULLABLE karena user
  * bisa melakukan search dari luar konteks sebuah conversation.
  */
@@ -228,7 +228,7 @@ export const searches = pgTable(
 );
 
 /**
- * Paper — cache metadata paper (sumber: Semantic Scholar).
+ * Paper ,  cache metadata paper (sumber: Semantic Scholar).
  * Entitas global (tidak dimiliki workspace) agar bisa di-share via SavedPaper.
  * Immutable cache → hanya createdAt.
  *
@@ -255,7 +255,7 @@ export const papers = pgTable(
 );
 
 /**
- * SavedPaper — junction table Workspace ⇄ Paper.
+ * SavedPaper ,  junction table Workspace ⇄ Paper.
  * Satu paper bisa disimpan di banyak workspace; unique (workspaceId, paperId)
  * mencegah paper yang sama tersimpan dua kali di workspace yang sama.
  *
@@ -288,7 +288,7 @@ export const savedPapers = pgTable(
 );
 
 /**
- * Usage — counter kuota query AI per user per periode (harian, WIB).
+ * Usage ,  counter kuota query AI per user per periode (harian, WIB).
  * AD-7: unik (userId, periodKey); periodKey format YYYY-MM-DD (Asia/Jakarta).
  */
 export const usage = pgTable(

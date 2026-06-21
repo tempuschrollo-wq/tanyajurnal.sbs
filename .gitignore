@@ -12,7 +12,7 @@
 *.tsbuildinfo
 next-env.d.ts
 
-# env — JANGAN commit secret; .env.example tetap di-track
+# env ,  JANGAN commit secret; .env.example tetap di-track
 .env
 .env.*
 !.env.example

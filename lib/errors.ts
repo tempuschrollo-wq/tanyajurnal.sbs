@@ -20,6 +20,7 @@ export const ActionError = {
   UNAUTHORIZED: "Unauthorized",
   NOT_FOUND: "NotFound",
   QUOTA_EXCEEDED: "QuotaExceeded",
+  PROVIDER_BUSY: "ProviderBusy",
   WORKSPACE_NOT_FOUND: "Workspace not found",
   CONVERSATION_NOT_FOUND: "Conversation not found",
 } as const;
@@ -27,7 +28,7 @@ export const ActionError = {
 /**
  * Sentinel yang boleh DITERUSKAN apa adanya sebagai `result.error`, karena
  * halaman bercabang berdasarkan nilainya (redirect/notFound). Sisanya (mis.
- * NOT_FOUND, QUOTA_EXCEEDED) TIDAK diteruskan mentah — diubah jadi pesan
+ * NOT_FOUND, QUOTA_EXCEEDED) TIDAK diteruskan mentah ,  diubah jadi pesan
  * fallback ramah supaya tidak ada token teknis yang bocor ke UI tulisan.
  */
 const CONTROL_FLOW_SENTINELS: ReadonlySet<string> = new Set([
@@ -60,6 +61,13 @@ export const QUOTA_EXCEEDED_MESSAGE =
 
 export const NOT_FOUND_MESSAGE = "Data yang Anda cari tidak ditemukan.";
 
+/**
+ * Provider LLM gratis menolak (429 / kuota app habis untuk SEMUA user).
+ * Bukan kesalahan user; pesan mengarah ke coba-lagi atau upgrade.
+ */
+export const PROVIDER_BUSY_MESSAGE =
+  "Kuota gratis hari ini sedang penuh. Coba lagi beberapa saat lagi, atau upgrade untuk akses prioritas.";
+
 export const SESSION_EXPIRED_MESSAGE =
   "Sesi Anda telah berakhir. Silakan masuk kembali.";
 
@@ -69,6 +77,7 @@ const USER_FACING_MESSAGES: Record<string, string> = {
   [ActionError.WORKSPACE_NOT_FOUND]: NOT_FOUND_MESSAGE,
   [ActionError.CONVERSATION_NOT_FOUND]: NOT_FOUND_MESSAGE,
   [ActionError.QUOTA_EXCEEDED]: QUOTA_EXCEEDED_MESSAGE,
+  [ActionError.PROVIDER_BUSY]: PROVIDER_BUSY_MESSAGE,
 };
 
 /**

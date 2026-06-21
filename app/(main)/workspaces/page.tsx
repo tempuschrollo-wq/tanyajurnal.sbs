@@ -55,7 +55,7 @@ async function WorkspacesContent() {
       {isEmpty ? (
         <EmptyStatePanel
           title="Belum ada workspace"
-          description="Workspace adalah ruang riset Anda — tempat menyimpan percakapan, paper, dan riwayat pencarian. Buat yang pertama untuk mulai."
+          description="Workspace adalah ruang riset Anda: tempat menyimpan percakapan, paper, dan riwayat pencarian. Buat yang pertama untuk mulai."
         >
           <PrimaryButton href="/workspaces/new">Buat Workspace Pertama</PrimaryButton>
         </EmptyStatePanel>

@@ -1,17 +1,19 @@
 import type { Config } from "tailwindcss";
 
-/**
- * Tailwind v3 (gaya `@tailwind base/components/utilities` di app/globals.css).
- * `content` mencakup semua lokasi className aktual agar class tidak ter-purge.
- */
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./lib/**/*.{ts,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+      },
+    },
   },
   plugins: [],
 };

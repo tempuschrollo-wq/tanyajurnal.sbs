@@ -52,7 +52,7 @@ export default function NewWorkspacePage() {
           Buat Workspace Baru
         </h1>
         <p className="mt-1 text-gray-600">
-          Workspace adalah ruang riset Anda — percakapan dan paper tersimpan di
+          Workspace adalah ruang riset Anda. Percakapan dan paper tersimpan di
           sini.
         </p>
       </div>

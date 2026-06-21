@@ -1,5 +1,11 @@
 import type { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
+// MAGIC LINK (provider kedua, PRD V0) — siap diaktifkan:
+//   1) `npm install nodemailer` (Email provider Auth.js v4 butuh nodemailer).
+//   2) Uncomment import di bawah + blok EmailProvider di array `providers`.
+//   3) Isi EMAIL_SERVER + EMAIL_FROM di .env.local (lihat .env.example).
+// Sengaja dibiarkan nonaktif agar build & login Google jalan tanpa nodemailer.
+// import EmailProvider from "next-auth/providers/email";
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { db } from "@/lib/db";
 import {
@@ -22,7 +28,12 @@ export const authOptions: NextAuthOptions = {
       clientId: process.env.GOOGLE_CLIENT_ID ?? "",
       clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
     }),
-    // TODO: Tambah provider lain (GitHub, Email magic link, dll) bila diperlukan
+    // MAGIC LINK — uncomment setelah langkah di atas. Memakai tabel
+    // verification_tokens (sudah ada) via DrizzleAdapter.
+    // EmailProvider({
+    //   server: process.env.EMAIL_SERVER ?? "",
+    //   from: process.env.EMAIL_FROM ?? "",
+    // }),
   ],
 
   pages: {

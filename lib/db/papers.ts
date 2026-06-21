@@ -7,7 +7,7 @@ function normalizeAuthors(authors: string[]): string[] {
 }
 
 /**
- * AD-4: upsert Paper by semanticId — metadata terbaru dari Semantic Scholar.
+ * AD-4: upsert Paper by semanticId ,  metadata terbaru dari Semantic Scholar.
  */
 export async function upsertPaperBySemanticId(
   paper: SemanticScholarPaper

@@ -12,7 +12,7 @@ type UserMenuProps = {
 /**
  * Menu user di header: avatar + nama, dengan dropdown berisi tombol Sign Out.
  *
- * Sengaja dibuat sebagai client component KECIL — hanya bagian interaktif ini
+ * Sengaja dibuat sebagai client component KECIL ,  hanya bagian interaktif ini
  * yang butuh state (buka/tutup dropdown) dan `signOut()`. Layout induk tetap
  * Server Component dan hanya mengoper data user dari session.
  */

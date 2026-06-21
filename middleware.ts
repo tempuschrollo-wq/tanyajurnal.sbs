@@ -7,7 +7,7 @@ import { PATHNAME_HEADER } from "@/lib/http";
  *
  * Konteks penting: app memakai Auth.js v4 dengan `session.strategy: "database"`
  * (lihat app/api/auth/[...nextauth]/route.ts). Pada mode ini, cookie sesi
- * berisi TOKEN OPAK yang menunjuk ke baris session di DB — bukan JWT. Middleware
+ * berisi TOKEN OPAK yang menunjuk ke baris session di DB ,  bukan JWT. Middleware
  * berjalan di Edge runtime dan TIDAK bisa membuka koneksi DB untuk memverifikasi
  * sesi. Karena itu di sini kita pakai pengecekan OPTIMISTIC: cukup cek
  * keberadaan cookie sesi untuk memblokir akses anonim.

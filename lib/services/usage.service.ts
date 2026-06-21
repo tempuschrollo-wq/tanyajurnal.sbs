@@ -3,8 +3,11 @@ import { db } from "@/lib/db";
 import { usage } from "@/lib/db/schema";
 import { QUOTA_EXCEEDED_MESSAGE } from "@/lib/errors";
 
-/** Kuota Free tier — PRD §8 */
-export const DAILY_QUERY_LIMIT = 15;
+/**
+ * Kuota Free tier (FINAL): 10 query AI per hari, reset tengah malam WIB.
+ * SATU sumber kebenaran untuk limit harian free tier; jangan sebar angka.
+ */
+export const DAILY_QUERY_LIMIT = 10;
 
 /** Pesan kuota tunggal, bersumber dari taksonomi error terpusat (lib/errors). */
 export const USAGE_LIMIT_MESSAGE = QUOTA_EXCEEDED_MESSAGE;

@@ -7,10 +7,10 @@
 
 ## 1. Design Philosophy
 
-- **Workspace adalah root object** — semua aktivitas riset berada di dalam Workspace.
-- **Simplicity di V0** — hindari kompleksitas yang tidak perlu.
-- **Research Continuity** — setiap interaksi harus berkontribusi ke memori jangka panjang.
-- **Lean Entity** — jangan menambah entity kecuali benar-benar dibutuhkan.
+- **Workspace adalah root object** ,  semua aktivitas riset berada di dalam Workspace.
+- **Simplicity di V0** ,  hindari kompleksitas yang tidak perlu.
+- **Research Continuity** ,  setiap interaksi harus berkontribusi ke memori jangka panjang.
+- **Lean Entity** ,  jangan menambah entity kecuali benar-benar dibutuhkan.
 
 ---
 
@@ -22,7 +22,7 @@
 |---------------|----------|--------------------------------------------|
 | id            | UUID     | PK                                         |
 | email         | String   | Unique                                     |
-| emailVerified | DateTime | Nullable — diisi oleh Auth.js              |
+| emailVerified | DateTime | Nullable ,  diisi oleh Auth.js              |
 | name          | String   | **Nullable** (lihat catatan di §6)         |
 | image         | String   | **Nullable** (lihat catatan di §6)         |
 | createdAt     | DateTime |                                            |
@@ -115,7 +115,7 @@
 > ⚠️ **Bukan bagian dari 7 entitas utama ERD.**
 > Tabel-tabel berikut adalah **infrastruktur Auth.js** (dikelola otomatis oleh
 > `DrizzleAdapter`). Tabel ini tidak boleh di-query langsung oleh logika aplikasi
-> dan tidak mencerminkan domain riset — keberadaannya murni untuk autentikasi.
+> dan tidak mencerminkan domain riset ,  keberadaannya murni untuk autentikasi.
 > Skema mengikuti kontrak resmi Auth.js v4.
 
 ### accounts
@@ -222,13 +222,13 @@ Entity yang belum dipakai di V0:
 `session.strategy: "database"`. Adapter mengelola sendiri pembuatan user dan
 sesi, sehingga schema harus mengikuti kontraknya.
 
-**Keputusan 1 — Tabel auth dipisah dari domain.**
+**Keputusan 1 ,  Tabel auth dipisah dari domain.**
 `accounts`, `sessions`, dan `verification_tokens` (§2b) **bukan** bagian dari 7
 entitas riset. Mereka infrastruktur murni, di-generate mengikuti spesifikasi
 Auth.js, dan tidak boleh dijadikan acuan domain. Hanya `users` yang dipakai
 bersama oleh auth dan domain (sebagai pemilik Workspace).
 
-**Keputusan 2 — `name` & `image` di `users` jadi nullable.**
+**Keputusan 2 ,  `name` & `image` di `users` jadi nullable.**
 ERD awal menandai `name` sebagai non-nullable. Namun kontrak `AdapterUser`
 Auth.js memperlakukan `name`/`image` sebagai opsional: `createUser()` mengisi
 kolom ini dari profil provider saat sign-up, dan tidak semua provider

@@ -1,6 +1,6 @@
 /**
  * Grounding-lite (AD-7): suntik abstrak paper Semantic Scholar ke prompt synthesis.
- * Tanpa vector DB / embedding — JIT search per pertanyaan user.
+ * Tanpa vector DB / embedding ,  JIT search per pertanyaan user.
  */
 
 import { db } from "@/lib/db";

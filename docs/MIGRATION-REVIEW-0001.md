@@ -1,6 +1,6 @@
-# Migration Review — `0001_v0_launch_hardening`
+# Migration Review ,  `0001_v0_launch_hardening`
 
-**Status:** ✅ **DISETUJUI (dengan catatan)** — reviewer: Claude (Principal Engineer).
+**Status:** ✅ **DISETUJUI (dengan catatan)** ,  reviewer: Claude (Principal Engineer).
 **Cakupan:** AD-3 (onDelete) + AD-7 (tabel `usage`) + constraint unik AD.
 
 ---
@@ -11,18 +11,18 @@
 |------|-----------|----|---------|
 | `SavedPaper.paperId → Paper` | `ON DELETE RESTRICT` | AD-3 | ✅ benar |
 | Anak Workspace (Conversation/Message/Search/SavedPaper→WS) | `CASCADE` (sudah dari schema awal) | AD-3 | ✅ benar |
-| `Paper.semanticId` | unique index `papers_semantic_id_idx` | — | ✅ benar |
-| `SavedPaper (workspace_id, paper_id)` | unique index | — | ✅ benar (anti double-save) |
+| `Paper.semanticId` | unique index `papers_semantic_id_idx` | ,  | ✅ benar |
+| `SavedPaper (workspace_id, paper_id)` | unique index | ,  | ✅ benar (anti double-save) |
 | `usage` | tabel baru, PK `(user_id, period_key)`, FK→users CASCADE | AD-7 | ✅ benar |
 
 ## Verifikasi terhadap schema (`lib/db/schema.ts`)
 
 - ✅ `savedPapers.paperId` di schema = `onDelete: "restrict"` → **konsisten** dengan migrasi. (Sebelumnya CASCADE; sudah diselaraskan.)
-- ✅ `usage` di schema: PK komposit `(userId, periodKey)` = constraint unik yang menjadi target `ON CONFLICT (user_id, period_key)` pada `consumeDailyQueryQuota`. **Ini wajib** agar upsert atomik bekerja — terpenuhi.
+- ✅ `usage` di schema: PK komposit `(userId, periodKey)` = constraint unik yang menjadi target `ON CONFLICT (user_id, period_key)` pada `consumeDailyQueryQuota`. **Ini wajib** agar upsert atomik bekerja ,  terpenuhi.
 - ✅ `semanticId` hanya punya **satu** sumber keunikan (`uniqueIndex`); `.unique()` kolom ganda sudah dihapus dari schema → tidak ada constraint redundan/divergen.
-- ✅ Anak Workspace tetap CASCADE; `searches.conversation_id` tetap `SET NULL` (bukan anak langsung Workspace) — sesuai AD-3.
+- ✅ Anak Workspace tetap CASCADE; `searches.conversation_id` tetap `SET NULL` (bukan anak langsung Workspace) ,  sesuai AD-3.
 
-## Atomicity check (AD-2) — lewat constraint migrasi
+## Atomicity check (AD-2) ,  lewat constraint migrasi
 
 PK `(user_id, period_key)` membuat statement berikut aman terhadap race:
 
@@ -46,7 +46,7 @@ upsert tidak punya target konflik → jaminan gugur. **PK = prasyarat, terpenuhi
    untuk hemat write-amplification. Tidak memblokir.
 2. **`period_key` format.** Aplikasi kini menulis `"daily:YYYY-MM-DD"` (WIB).
    Kolom `text` → tidak ada implikasi DDL. Pastikan tidak ada baris lama format
-   tanpa prefix (di staging/prod) — untuk DB kosong pra-launch: aman.
+   tanpa prefix (di staging/prod) ,  untuk DB kosong pra-launch: aman.
 3. **Backfill/precheck RESTRICT.** Sebelum apply ke DB berisi data: pastikan
    tidak ada `saved_papers` yatim. Untuk DB pra-launch: tidak relevan.
 

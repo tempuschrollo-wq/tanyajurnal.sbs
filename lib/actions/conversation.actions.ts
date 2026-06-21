@@ -23,7 +23,11 @@ import {
   prepareGroundingForQuery,
 } from "@/lib/services/grounding.service";
 import { consumeDailyQueryQuota } from "@/lib/services/usage.service";
-import { ActionError, toSafeErrorMessage } from "@/lib/errors";
+import {
+  ActionError,
+  PROVIDER_BUSY_MESSAGE,
+  toSafeErrorMessage,
+} from "@/lib/errors";
 
 type ActionResult<T> =
   | { success: true; data: T }
@@ -186,7 +190,7 @@ export async function getConversations(
  * Mencari percakapan "kosong" yang bisa dipakai ulang di sebuah workspace:
  * masih berjudul default ("Percakapan Baru"/"New Conversation") DAN belum punya
  * pesan sama sekali. Dipakai agar klik berulang "Percakapan Baru" tidak
- * menumpuk row kosong — cukup arahkan ke yang sudah ada.
+ * menumpuk row kosong ,  cukup arahkan ke yang sudah ada.
  *
  * Catatan: LEFT JOIN + isNull(messages.id) hanya cocok untuk percakapan tanpa
  * pesan (sisi join null). Mengembalikan yang terbaru bila ada lebih dari satu.
@@ -398,7 +402,7 @@ export async function sendMessage(
       return { success: false, error: "Pesan tidak boleh kosong." };
     }
 
-    // GATE kuota (AD-2) — di chokepoint, SEBELUM menulis apa pun & sebelum
+    // GATE kuota (AD-2) ,  di chokepoint, SEBELUM menulis apa pun & sebelum
     // memanggil LLM. userId diambil dari workspace terverifikasi (bukan client).
     // Request yang ditolak tidak menyentuh DB pesan dan tidak menambah count.
     const quotaResult = await consumeDailyQueryQuota(workspace.userId);
@@ -432,17 +436,24 @@ export async function sendMessage(
         workspaceId: conversation.workspaceId,
         conversationId,
       });
-      aiContent = await synthesizeResponse(history, grounding);
+      aiContent = await synthesizeResponse(history, grounding, {
+        conversationId,
+        userId: workspace.userId,
+      });
     } catch (aiError) {
       console.error("[sendMessage] AI synthesis failed:", aiError);
       revalidatePath(
         `/workspaces/${workspaceId}/conversations/${conversationId}`
       );
       revalidatePath(`/workspaces/${workspaceId}`);
+      const providerBusy =
+        aiError instanceof Error &&
+        aiError.message === ActionError.PROVIDER_BUSY;
       return {
         success: false,
-        error:
-          "Maaf, asisten AI sedang tidak tersedia. Pesan Anda sudah tersimpan — silakan coba lagi.",
+        error: providerBusy
+          ? PROVIDER_BUSY_MESSAGE
+          : "Maaf, asisten AI sedang tidak tersedia. Pesan Anda sudah tersimpan. Silakan coba lagi.",
         userMessage,
       };
     }
@@ -529,7 +540,7 @@ export async function regenerateAssistantMessage(
       };
     }
 
-    // GATE kuota (AD-2) — regenerate juga memanggil LLM, jadi ikut dihitung.
+    // GATE kuota (AD-2) ,  regenerate juga memanggil LLM, jadi ikut dihitung.
     const quotaResult = await consumeDailyQueryQuota(workspace.userId);
     if (!quotaResult.success) {
       return {
@@ -548,13 +559,20 @@ export async function regenerateAssistantMessage(
         workspaceId: conversation.workspaceId,
         conversationId,
       });
-      aiContent = await synthesizeResponse(history, grounding);
+      aiContent = await synthesizeResponse(history, grounding, {
+        conversationId,
+        userId: workspace.userId,
+      });
     } catch (aiError) {
       console.error("[regenerateAssistantMessage] AI failed:", aiError);
+      const providerBusy =
+        aiError instanceof Error &&
+        aiError.message === ActionError.PROVIDER_BUSY;
       return {
         success: false,
-        error:
-          "Maaf, asisten AI sedang tidak tersedia. Silakan coba lagi.",
+        error: providerBusy
+          ? PROVIDER_BUSY_MESSAGE
+          : "Maaf, asisten AI sedang tidak tersedia. Silakan coba lagi.",
       };
     }
 

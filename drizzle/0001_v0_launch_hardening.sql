@@ -1,5 +1,5 @@
 -- V0 Launch Hardening (AD-3, AD-7)
--- Review: docs/MIGRATION-REVIEW-0001.md — jangan merge sebelum review Claude.
+-- Review: docs/MIGRATION-REVIEW-0001.md ,  jangan merge sebelum review Claude.
 
 -- ---------------------------------------------------------------------------
 -- AD-3: SavedPaper.paperId → Paper RESTRICT (ganti dari CASCADE bila ada)
@@ -12,18 +12,18 @@ ALTER TABLE "saved_papers"
   ON DELETE RESTRICT ON UPDATE NO ACTION;
 
 -- ---------------------------------------------------------------------------
--- Paper.semanticId unique index (idempotent — mungkin sudah ada dari push awal)
+-- Paper.semanticId unique index (idempotent ,  mungkin sudah ada dari push awal)
 -- ---------------------------------------------------------------------------
 CREATE UNIQUE INDEX IF NOT EXISTS "papers_semantic_id_idx" ON "papers" ("semantic_id");
 
 -- ---------------------------------------------------------------------------
--- SavedPaper (workspaceId, paperId) unique — anti double-save
+-- SavedPaper (workspaceId, paperId) unique ,  anti double-save
 -- ---------------------------------------------------------------------------
 CREATE UNIQUE INDEX IF NOT EXISTS "saved_papers_workspace_paper_idx"
   ON "saved_papers" ("workspace_id", "paper_id");
 
 -- ---------------------------------------------------------------------------
--- AD-7: usage — kuota query AI harian per user
+-- AD-7: usage ,  kuota query AI harian per user
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS "usage" (
   "user_id" uuid NOT NULL,

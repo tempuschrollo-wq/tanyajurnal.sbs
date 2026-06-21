@@ -208,7 +208,7 @@ export function SearchPanel({
       {!isSearching && !hasSearched && (
         <EmptyStatePanel
           title="Cari paper akademik"
-          description="Masukkan kata kunci — judul, topik, atau nama penulis — untuk mencari di Semantic Scholar. Paper yang disimpan akan muncul di Paper Tersimpan."
+          description="Masukkan kata kunci, judul, topik, atau nama penulis, untuk mencari di Semantic Scholar. Paper yang disimpan akan muncul di Paper Tersimpan."
           variant="muted"
         />
       )}
