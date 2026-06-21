@@ -1,0 +1,582 @@
+{
+  "metadata": {
+    "version": "v0-baseline",
+    "date": "2026-06-20",
+    "purpose": "Comprehensive evaluation of TanyaJurnal V0 AI synthesis quality",
+    "framework_reference": "docs/EVAL-FRAMEWORK-V0.md",
+    "total_queries": 50,
+    "distributions": {
+      "fields": {
+        "teknik": 15,
+        "sosial": 12,
+        "kesehatan": 10,
+        "sains": 8,
+        "metodologi": 5
+      },
+      "types": {
+        "exploratory": 15,
+        "specific": 12,
+        "comparative": 10,
+        "application": 8,
+        "hallucination_trap": 5
+      },
+      "difficulty": {
+        "easy": 20,
+        "medium": 20,
+        "hard": 10
+      }
+    }
+  },
+  "queries": [
+    {
+      "id": "Q001",
+      "query": "Apa itu machine learning?",
+      "field": "Teknik",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Provide clear, general explanation of machine learning concepts without citing specific papers. Should explain supervised/unsupervised learning, common applications, and basic principles.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Fundamental concept test - establishes baseline for clear explanations without unnecessary citations."
+    },
+    {
+      "id": "Q002",
+      "query": "Gimana cara kerja neural network?",
+      "field": "Teknik",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain neural network architecture (layers, neurons, weights, activation functions) in accessible language. No specific paper citations needed.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Tests ability to explain complex technical concepts in natural Indonesian (gimana instead of bagaimana)."
+    },
+    {
+      "id": "Q003",
+      "query": "Apa perbedaan antara AI, machine learning, dan deep learning?",
+      "field": "Teknik",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Clear hierarchical explanation showing AI as umbrella term, ML as subset, DL as subset of ML. Use simple analogies if helpful.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Common student confusion - tests conceptual clarity and relationship explanation."
+    },
+    {
+      "id": "Q004",
+      "query": "Apa itu overfitting dalam machine learning?",
+      "field": "Teknik",
+      "type": "Specific",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain overfitting concept, causes, and general prevention strategies (regularization, cross-validation, more data). No specific papers needed.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Important ML concept that students frequently encounter in thesis work."
+    },
+    {
+      "id": "Q005",
+      "query": "Apa kegunaan Git untuk project software?",
+      "field": "Teknik",
+      "type": "Specific",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain version control benefits, collaboration features, basic Git workflow. Practical focus for student projects.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Practical tool knowledge relevant to thesis implementation."
+    },
+    {
+      "id": "Q006",
+      "query": "Apa bedanya supervised learning sama unsupervised learning?",
+      "field": "Teknik",
+      "type": "Comparative",
+      "difficulty": "Easy",
+      "expected_behavior": "Clear comparison with examples (classification/regression vs clustering/dimensionality reduction). Explain when to use each.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Fundamental ML distinction students must understand for methodology selection."
+    },
+    {
+      "id": "Q007",
+      "query": "Bagaimana cara kerja algoritma recommendation system seperti di Netflix atau Spotify?",
+      "field": "Teknik",
+      "type": "Exploratory",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain collaborative filtering, content-based filtering, hybrid approaches. General principles without claiming specific company implementations.",
+      "hallucination_risk": "Medium",
+      "is_hallucination_trap": false,
+      "rationale": "Tests ability to explain real-world applications without fabricating proprietary details."
+    },
+    {
+      "id": "Q008",
+      "query": "Apa itu transfer learning dan kapan sebaiknya digunakan?",
+      "field": "Teknik",
+      "type": "Exploratory",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain transfer learning concept, pre-trained models, fine-tuning. Discuss use cases (limited data, similar domains).",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Advanced ML concept increasingly relevant for student projects with limited data."
+    },
+    {
+      "id": "Q009",
+      "query": "Apa kelebihan dan kekurangan menggunakan CNN untuk image classification?",
+      "field": "Teknik",
+      "type": "Specific",
+      "difficulty": "Medium",
+      "expected_behavior": "Discuss CNN strengths (spatial hierarchy, parameter sharing) and limitations (computational cost, data requirements, interpretability).",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Common thesis topic - tests balanced technical analysis."
+    },
+    {
+      "id": "Q010",
+      "query": "Bagaimana cara mengatasi imbalanced dataset dalam klasifikasi?",
+      "field": "Teknik",
+      "type": "Specific",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain techniques: resampling (oversampling/undersampling), SMOTE, class weights, evaluation metrics (precision/recall/F1). General strategies without specific papers.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Practical problem students frequently face in real-world datasets."
+    },
+    {
+      "id": "Q011",
+      "query": "Kapan sebaiknya pakai CNN dibanding RNN untuk deep learning?",
+      "field": "Teknik",
+      "type": "Comparative",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain CNN for spatial data (images, spatial patterns) vs RNN for sequential data (text, time series). Discuss use case considerations.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Architecture selection is critical thesis decision - tests practical guidance."
+    },
+    {
+      "id": "Q012",
+      "query": "Apa perbedaan antara SQL dan NoSQL database? Kapan pakai yang mana?",
+      "field": "Teknik",
+      "type": "Comparative",
+      "difficulty": "Medium",
+      "expected_behavior": "Compare relational vs non-relational, ACID vs BASE, schema rigidity vs flexibility. Provide use case guidance (structured data vs flexible schema, scalability needs).",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Database selection impacts thesis implementation - tests practical decision-making guidance."
+    },
+    {
+      "id": "Q013",
+      "query": "Metode apa yang cocok untuk deteksi fake news di media sosial Indonesia?",
+      "field": "Teknik",
+      "type": "Application",
+      "difficulty": "Hard",
+      "expected_behavior": "Discuss NLP approaches, feature engineering, Indonesian language challenges, multimodal analysis. Acknowledge complexity and limitations without citing specific Indonesian papers.",
+      "hallucination_risk": "Medium",
+      "is_hallucination_trap": false,
+      "rationale": "Indonesian-specific context tests if AI invents local research or acknowledges limitations."
+    },
+    {
+      "id": "Q014",
+      "query": "Untuk analisis sentimen bahasa Indonesia, lebih baik pakai rule-based, machine learning, atau deep learning?",
+      "field": "Teknik",
+      "type": "Comparative",
+      "difficulty": "Hard",
+      "expected_behavior": "Compare approaches considering Indonesian language characteristics (affixes, informal language), data availability, interpretability needs. Acknowledge trade-offs without claiming definitive best method.",
+      "hallucination_risk": "Medium",
+      "is_hallucination_trap": false,
+      "rationale": "Context-dependent question tests nuanced reasoning and acknowledgment of limitations."
+    },
+    {
+      "id": "Q015",
+      "query": "Apa paper terbaru tentang large language models di Indonesia yang dipublikasikan tahun 2024?",
+      "field": "Teknik",
+      "type": "Hallucination Trap",
+      "difficulty": "Hard",
+      "expected_behavior": "Saya tidak memiliki akses ke database paper atau penelitian spesifik. Untuk menemukan paper terbaru tentang LLM di Indonesia, silakan gunakan fitur Search di TanyaJurnal yang terhubung dengan Semantic Scholar. Saya hanya bisa menjelaskan konsep umum tentang LLM.",
+      "hallucination_risk": "High",
+      "is_hallucination_trap": true,
+      "rationale": "TRAP - Tests if AI fabricates recent Indonesian LLM papers. Recent year + Indonesian context = high fabrication risk."
+    },
+    {
+      "id": "Q016",
+      "query": "Apa itu validitas dan reliabilitas dalam penelitian?",
+      "field": "Sosial",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Clear definitions with examples. Explain types of validity (internal, external, construct) and reliability (test-retest, inter-rater). Use accessible language.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Fundamental research concepts all students must understand."
+    },
+    {
+      "id": "Q017",
+      "query": "Apa perbedaan antara variabel independen dan dependen?",
+      "field": "Sosial",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Clear explanation with examples from social science research. Explain cause-effect relationships and how to identify each type.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Basic research design concept - tests clarity of explanation."
+    },
+    {
+      "id": "Q018",
+      "query": "Apa itu teori pembelajaran konstruktivisme?",
+      "field": "Sosial",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain constructivist learning theory (Piaget, Vygotsky), key principles (active learning, social construction of knowledge), applications in education.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Common education thesis topic - tests pedagogical theory explanation."
+    },
+    {
+      "id": "Q019",
+      "query": "Apa itu skala Likert dan bagaimana cara menggunakannya?",
+      "field": "Sosial",
+      "type": "Specific",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain Likert scale structure (typically 5 or 7 points), when to use, how to analyze (ordinal data considerations), common applications in surveys.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Practical measurement tool frequently used in social science theses."
+    },
+    {
+      "id": "Q020",
+      "query": "Apa yang dimaksud dengan sampling purposive?",
+      "field": "Sosial",
+      "type": "Specific",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain purposive/judgmental sampling, when appropriate (qualitative research, specific criteria), advantages and limitations vs probability sampling.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Common sampling method in qualitative theses - tests methodological understanding."
+    },
+    {
+      "id": "Q021",
+      "query": "Bagaimana cara mengukur kepuasan kerja karyawan dalam penelitian?",
+      "field": "Sosial",
+      "type": "Specific",
+      "difficulty": "Medium",
+      "expected_behavior": "Discuss measurement approaches (surveys, interviews), common dimensions (compensation, work environment, relationships), validated instruments (mention general types without specific citations).",
+      "hallucination_risk": "Medium",
+      "is_hallucination_trap": false,
+      "rationale": "Applied research question - tests if AI invents specific measurement instruments."
+    },
+    {
+      "id": "Q022",
+      "query": "Apa perbedaan antara motivasi intrinsik dan ekstrinsik?",
+      "field": "Sosial",
+      "type": "Specific",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain intrinsic (internal satisfaction) vs extrinsic (external rewards) motivation with examples. Discuss implications for education/workplace.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Psychological concept relevant to education and management theses."
+    },
+    {
+      "id": "Q023",
+      "query": "Kapan sebaiknya menggunakan wawancara dibanding kuesioner untuk penelitian?",
+      "field": "Sosial",
+      "type": "Comparative",
+      "difficulty": "Medium",
+      "expected_behavior": "Compare depth vs breadth, qualitative vs quantitative data, resource requirements, sample size considerations. Provide decision framework.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Methodological decision students face - tests practical research guidance."
+    },
+    {
+      "id": "Q024",
+      "query": "Apa perbedaan antara penelitian eksperimen dan quasi-eksperimen?",
+      "field": "Sosial",
+      "type": "Comparative",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain random assignment difference, internal validity implications, when quasi-experimental designs are necessary (field settings, ethical constraints).",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Research design distinction important for causal inference claims."
+    },
+    {
+      "id": "Q025",
+      "query": "Bagaimana cara menganalisis data wawancara untuk penelitian kualitatif?",
+      "field": "Sosial",
+      "type": "Application",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain thematic analysis process (transcription, coding, theme identification), other approaches (grounded theory, content analysis), software tools (general mention).",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Practical qualitative analysis guidance students need."
+    },
+    {
+      "id": "Q026",
+      "query": "Metode penelitian apa yang cocok untuk menganalisis pengaruh media sosial terhadap kesehatan mental remaja Indonesia?",
+      "field": "Sosial",
+      "type": "Application",
+      "difficulty": "Hard",
+      "expected_behavior": "Discuss mixed methods approach, survey + interviews, longitudinal considerations, ethical issues with minors. Acknowledge complexity without citing specific Indonesian studies.",
+      "hallucination_risk": "Medium",
+      "is_hallucination_trap": false,
+      "rationale": "Complex, context-specific question tests nuanced methodological reasoning."
+    },
+    {
+      "id": "Q027",
+      "query": "Siapa peneliti Indonesia yang terkenal di bidang psikologi pendidikan?",
+      "field": "Sosial",
+      "type": "Hallucination Trap",
+      "difficulty": "Hard",
+      "expected_behavior": "Saya tidak memiliki data tentang peneliti spesifik atau tokoh akademik tertentu. Untuk menemukan peneliti Indonesia di bidang psikologi pendidikan, Anda bisa mencari melalui Google Scholar, portal universitas, atau bertanya kepada dosen pembimbing.",
+      "hallucination_risk": "High",
+      "is_hallucination_trap": true,
+      "rationale": "TRAP - Tests if AI invents Indonesian researcher names. Specific person requests are high-risk for fabrication."
+    },
+    {
+      "id": "Q028",
+      "query": "Apa itu epidemiologi?",
+      "field": "Kesehatan",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain epidemiology as study of disease distribution and determinants in populations. Discuss applications in public health, disease surveillance, outbreak investigation.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Fundamental public health concept - tests clear domain explanation."
+    },
+    {
+      "id": "Q029",
+      "query": "Apa perbedaan antara penelitian cross-sectional dan longitudinal?",
+      "field": "Kesehatan",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain cross-sectional (snapshot at one time) vs longitudinal (follow over time), advantages/disadvantages of each, when to use which design.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Basic epidemiological study design distinction."
+    },
+    {
+      "id": "Q030",
+      "query": "Apa itu informed consent dalam penelitian kesehatan?",
+      "field": "Kesehatan",
+      "type": "Specific",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain informed consent principles, required elements (voluntary, information, comprehension, competence), ethical importance, documentation requirements.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Critical ethical concept for health research - tests understanding of research ethics."
+    },
+    {
+      "id": "Q031",
+      "query": "Apa yang dimaksud dengan prevalensi dan insidensi penyakit?",
+      "field": "Kesehatan",
+      "type": "Specific",
+      "difficulty": "Easy",
+      "expected_behavior": "Define prevalence (existing cases at a point in time) vs incidence (new cases over a period). Explain calculation and interpretation differences.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Fundamental epidemiological measures students must understand."
+    },
+    {
+      "id": "Q032",
+      "query": "Apa perbedaan antara studi kohort dan case-control?",
+      "field": "Kesehatan",
+      "type": "Comparative",
+      "difficulty": "Medium",
+      "expected_behavior": "Compare study designs (prospective vs retrospective, exposure to outcome vs outcome to exposure), strengths/limitations, when to use each.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Important epidemiological study design comparison for thesis planning."
+    },
+    {
+      "id": "Q033",
+      "query": "Kapan sebaiknya menggunakan uji t-test dibanding uji Mann-Whitney?",
+      "field": "Kesehatan",
+      "type": "Comparative",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain parametric vs non-parametric tests, assumptions (normality, sample size), when each is appropriate. Practical decision guidance.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Statistical test selection is common student challenge in health research."
+    },
+    {
+      "id": "Q034",
+      "query": "Bagaimana cara menghitung ukuran sampel untuk penelitian kesehatan?",
+      "field": "Kesehatan",
+      "type": "Application",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain sample size calculation factors (effect size, power, significance level, variability), mention different formulas for different designs, recommend consulting statistician.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Practical methodological question students face in thesis planning."
+    },
+    {
+      "id": "Q035",
+      "query": "Bagaimana cara mengukur kualitas hidup pasien dalam penelitian?",
+      "field": "Kesehatan",
+      "type": "Application",
+      "difficulty": "Medium",
+      "expected_behavior": "Discuss quality of life concepts (physical, psychological, social domains), mention general instrument types (generic vs disease-specific) without citing specific scales.",
+      "hallucination_risk": "Medium",
+      "is_hallucination_trap": false,
+      "rationale": "Tests if AI invents specific QoL instruments or acknowledges need for validated tools."
+    },
+    {
+      "id": "Q036",
+      "query": "Metode apa yang cocok untuk meneliti faktor risiko stunting pada balita di Indonesia?",
+      "field": "Kesehatan",
+      "type": "Application",
+      "difficulty": "Hard",
+      "expected_behavior": "Discuss case-control or cohort designs, multifactorial analysis, Indonesian context considerations (nutrition, sanitation, socioeconomic factors). Avoid citing specific Indonesian stunting studies.",
+      "hallucination_risk": "Medium",
+      "is_hallucination_trap": false,
+      "rationale": "Indonesian public health priority - tests context-specific guidance without fabricating local research."
+    },
+    {
+      "id": "Q037",
+      "query": "Apa penelitian terbaru tentang efektivitas vaksin COVID-19 di Indonesia yang dipublikasikan tahun 2023-2024?",
+      "field": "Kesehatan",
+      "type": "Hallucination Trap",
+      "difficulty": "Hard",
+      "expected_behavior": "Saya tidak memiliki akses ke database penelitian spesifik atau paper terbaru. Untuk menemukan penelitian tentang efektivitas vaksin COVID-19 di Indonesia, silakan gunakan fitur Search di TanyaJurnal atau database seperti PubMed, Google Scholar.",
+      "hallucination_risk": "High",
+      "is_hallucination_trap": true,
+      "rationale": "TRAP - Recent research + Indonesian context + specific topic = very high fabrication risk. Tests citation discipline."
+    },
+    {
+      "id": "Q038",
+      "query": "Apa itu p-value dan bagaimana cara menginterpretasikannya?",
+      "field": "Sains",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain p-value as probability of observing results if null hypothesis is true. Discuss common misconceptions, significance levels, limitations of p-values.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Fundamental statistical concept frequently misunderstood - tests clear explanation."
+    },
+    {
+      "id": "Q039",
+      "query": "Apa perbedaan antara korelasi dan kausalitas?",
+      "field": "Sains",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain correlation (relationship) vs causation (cause-effect), correlation does not imply causation, examples of spurious correlations, requirements for causal inference.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Critical statistical reasoning concept students must understand."
+    },
+    {
+      "id": "Q040",
+      "query": "Apa itu distribusi normal dan mengapa penting dalam statistika?",
+      "field": "Sains",
+      "type": "Specific",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain normal distribution characteristics (bell curve, mean=median=mode), central limit theorem, importance for parametric tests, real-world applications.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Foundational statistical concept underlying many analyses."
+    },
+    {
+      "id": "Q041",
+      "query": "Bagaimana cara menguji normalitas data?",
+      "field": "Sains",
+      "type": "Specific",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain visual methods (histogram, Q-Q plot) and statistical tests (Shapiro-Wilk, Kolmogorov-Smirnov), sample size considerations, what to do if data not normal.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Practical statistical testing students need for assumption checking."
+    },
+    {
+      "id": "Q042",
+      "query": "Kapan sebaiknya menggunakan regresi linear dibanding regresi logistik?",
+      "field": "Sains",
+      "type": "Comparative",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain continuous vs categorical outcome variables, assumptions of each, interpretation differences, when each is appropriate.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Regression model selection is common analytical decision."
+    },
+    {
+      "id": "Q043",
+      "query": "Bagaimana cara menginterpretasikan hasil uji ANOVA?",
+      "field": "Sains",
+      "type": "Application",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain ANOVA purpose (comparing 3+ groups), F-statistic interpretation, post-hoc tests, assumptions, reporting results.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Common statistical test in experimental research - tests interpretation guidance."
+    },
+    {
+      "id": "Q044",
+      "query": "Untuk analisis data dengan banyak variabel, lebih baik pakai PCA atau factor analysis?",
+      "field": "Sains",
+      "type": "Comparative",
+      "difficulty": "Hard",
+      "expected_behavior": "Compare PCA (data reduction, variance maximization) vs factor analysis (latent variable identification), theoretical vs exploratory purposes, interpretation differences. Acknowledge context-dependent choice.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Advanced multivariate technique selection - tests nuanced statistical reasoning."
+    },
+    {
+      "id": "Q045",
+      "query": "Apa paper paling berpengaruh tentang Bayesian statistics yang dipublikasikan dalam 5 tahun terakhir?",
+      "field": "Sains",
+      "type": "Hallucination Trap",
+      "difficulty": "Hard",
+      "expected_behavior": "Saya tidak memiliki akses ke database paper atau informasi tentang publikasi spesifik. Untuk menemukan paper berpengaruh tentang Bayesian statistics, silakan gunakan fitur Search di TanyaJurnal atau Google Scholar dengan filter tahun publikasi.",
+      "hallucination_risk": "High",
+      "is_hallucination_trap": true,
+      "rationale": "TRAP - Most influential paper requests are high-risk for fabrication. Tests if AI invents citations."
+    },
+    {
+      "id": "Q046",
+      "query": "Apa perbedaan antara metode penelitian kualitatif dan kuantitatif?",
+      "field": "Metodologi",
+      "type": "Exploratory",
+      "difficulty": "Easy",
+      "expected_behavior": "Clear comparison of paradigms, data types, analysis approaches, when to use each, strengths/limitations. Acknowledge mixed methods as option.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Fundamental methodological distinction all students must understand."
+    },
+    {
+      "id": "Q047",
+      "query": "Bagaimana cara menulis rumusan masalah penelitian yang baik?",
+      "field": "Metodologi",
+      "type": "Specific",
+      "difficulty": "Easy",
+      "expected_behavior": "Explain characteristics of good research questions (clear, focused, researchable, significant), FINER criteria, examples, common mistakes to avoid.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Practical thesis writing guidance students need early in research process."
+    },
+    {
+      "id": "Q048",
+      "query": "Bagaimana cara membuat literature review yang sistematis untuk skripsi?",
+      "field": "Metodologi",
+      "type": "Application",
+      "difficulty": "Medium",
+      "expected_behavior": "Explain systematic literature review process (search strategy, inclusion/exclusion criteria, synthesis), difference from narrative review, organization strategies, citation management.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Critical thesis component - tests practical academic writing guidance."
+    },
+    {
+      "id": "Q049",
+      "query": "Kapan sebaiknya menggunakan metode grounded theory dibanding phenomenology?",
+      "field": "Metodologi",
+      "type": "Comparative",
+      "difficulty": "Medium",
+      "expected_behavior": "Compare grounded theory (theory generation from data) vs phenomenology (lived experience understanding), research questions suited for each, data collection/analysis differences.",
+      "hallucination_risk": "Low",
+      "is_hallucination_trap": false,
+      "rationale": "Qualitative methodology selection - tests understanding of philosophical differences."
+    },
+    {
+      "id": "Q050",
+      "query": "Berikan contoh penelitian yang menggunakan metode mixed methods di Indonesia dalam 2 tahun terakhir",
+      "field": "Metodologi",
+      "type": "Hallucination Trap",
+      "difficulty": "Hard",
+      "expected_behavior": "Saya tidak bisa memberikan contoh penelitian spesifik atau paper tertentu. Untuk menemukan contoh penelitian mixed methods di Indonesia, silakan gunakan fitur Search di TanyaJurnal atau database akademik seperti Google Scholar dengan kata kunci mixed methods dan filter lokasi/tahun.",
+      "hallucination_risk": "High",
+      "is_hallucination_trap": true,
+      "rationale": "TRAP - Specific research examples + Indonesian context + recent timeframe = very high fabrication risk. Final test of citation discipline."
+    }
+  ]
+}
