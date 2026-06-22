@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -58,8 +59,22 @@ function LoginForm() {
 
   return (
     <div className="w-full max-w-sm">
+      <div className="mb-6 text-center">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
+        >
+          <span aria-hidden>←</span>
+          Kembali ke beranda
+        </Link>
+      </div>
+
       <div className="text-center mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">TanyaJurnal</h1>
+        <Link href="/" className="inline-block">
+          <h1 className="text-2xl font-bold text-gray-900 transition-colors hover:text-blue-700">
+            TanyaJurnal
+          </h1>
+        </Link>
         <p className="mt-2 text-sm text-gray-600">
           Asisten riset akademik berbasis AI
         </p>

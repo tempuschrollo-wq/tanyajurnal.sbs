@@ -29,7 +29,7 @@ export function DeleteConversationButton({
         conversationId
       )}
       onSubmit={handleSubmit}
-      className="relative z-10 shrink-0 self-start"
+      className="relative z-10 shrink-0 self-start pointer-events-auto"
     >
       <button
         type="submit"

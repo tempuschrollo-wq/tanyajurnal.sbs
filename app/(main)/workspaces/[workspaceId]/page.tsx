@@ -64,14 +64,14 @@ function ConversationCard({
     : null;
 
   return (
-    <article className="group relative rounded-xl border border-gray-200 bg-white transition-all duration-150 hover:border-blue-200 hover:bg-blue-50/20 hover:shadow-md">
+    <article className="group relative rounded-xl border border-gray-200 bg-white transition-all duration-150 hover:border-blue-200 hover:bg-blue-50/20 hover:shadow-md dark:border-[var(--lj-border)] dark:bg-[var(--lj-surface)] dark:hover:border-[var(--lj-accent)]/40 dark:hover:bg-[var(--lj-surface2)]/50">
       <Link
         href={`/workspaces/${workspaceId}/conversations/${conversation.id}`}
         aria-label={`Buka percakapan: ${displayTitle}`}
-        className="absolute inset-0 z-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2"
+        className="absolute inset-0 z-[1] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 dark:focus-visible:ring-[var(--lj-accent)]/50"
       />
 
-      <div className="relative flex gap-3.5 p-4 sm:p-5">
+      <div className="relative z-0 flex gap-3.5 p-4 sm:p-5 pointer-events-none">
         <div
           aria-hidden
           className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
